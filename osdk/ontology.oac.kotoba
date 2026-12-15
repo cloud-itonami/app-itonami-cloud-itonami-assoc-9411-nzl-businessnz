@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-nzl-businessnz
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.assoc9411nzlbusinessnz.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-nzl-businessnz")
+  (:iri-base "https://itonami.cloud/ns/assoc-9411-nzl-businessnz#")
+
+  (class :assoc-9411-nzl-businessnz/IndustryAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/officialName :assoc-9411-nzl-businessnz/isicCode :assoc-9411-nzl-businessnz/iso3166Country :assoc-9411-nzl-businessnz/foundedYear :assoc-9411-nzl-businessnz/membershipCount :assoc-9411-nzl-businessnz/lastVerifiedAt])
+    (:invariant "hasSpecBasis must be false if and only if the association is absent from the catalog source.")
+    (:meaning "Enforces that no association fact is fabricated; an association not present in the catalog has no spec-basis."))
+
+  (class :assoc-9411-nzl-businessnz/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/ruleCode :assoc-9411-nzl-businessnz/ruleTitle :assoc-9411-nzl-businessnz/ruleCategory :assoc-9411-nzl-businessnz/effectiveDate :assoc-9411-nzl-businessnz/isMandatory :assoc-9411-nzl-businessnz/revisionCount])
+    (:invariant "Each ComplianceObligation.derivingRule reference must resolve to an existing RegulatoryRule with isMandatory or isEnforced status.")
+    (:meaning "Guarantees that every ComplianceObligation is traceable to exactly one RegulatoryRule."))
+
+  (class :assoc-9411-nzl-businessnz/MembershipRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/memberEntityName :assoc-9411-nzl-businessnz/membershipTier :assoc-9411-nzl-businessnz/joinedDate :assoc-9411-nzl-businessnz/status :assoc-9411-nzl-businessnz/annualDuesAmount])
+    (:invariant "GovernanceBody.memberCount must be greater than zero and must not exceed the association's published board/staff roster count.")
+    (:meaning "Ensures governance body member counts are consistent with published institutional facts."))
+
+  (class :assoc-9411-nzl-businessnz/GovernanceBody
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/bodyName :assoc-9411-nzl-businessnz/bodyType :assoc-9411-nzl-businessnz/memberCount :assoc-9411-nzl-businessnz/termLengthMonths :assoc-9411-nzl-businessnz/lastConvenedAt])
+    (:invariant "MembershipRecord.status must transition only along the allowed lifecycle graph; no backward transition from resigned is permitted.")
+    (:meaning "Validates that membership status transitions follow a defined lifecycle (active → lapsed → resigned, or active → resigned)."))
+
+  (class :assoc-9411-nzl-businessnz/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/obligationCode :assoc-9411-nzl-businessnz/obligationDescription :assoc-9411-nzl-businessnz/frequency :assoc-9411-nzl-businessnz/penaltyDescription :assoc-9411-nzl-businessnz/isEnforced])
+    (:invariant "No actionType targeting IndustryAssociation may mutate institutional facts; all mutations are limited to verification timestamps and coverag")
+    (:meaning "Enforces that the catalog is a read-only reference archive and never proposes or executes actions on behalf of any association."))
+
+  (class :assoc-9411-nzl-businessnz/CatalogCoverageEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:assoc-9411-nzl-businessnz/DomainGovernedArtifact])
+    (:primary-key :assoc-9411-nzl-businessnz/entityId)
+    (:required [:assoc-9411-nzl-businessnz/entityId :assoc-9411-nzl-businessnz/associationName :assoc-9411-nzl-businessnz/hasSpecBasis :assoc-9411-nzl-businessnz/coverageSource :assoc-9411-nzl-businessnz/lastAssessedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record indicating whether a specific association has spec-basis coverage in the catalog, ensuring no fabrication of absent associations."))
+
+  (relation :assoc-9411-nzl-businessnz/associationPublishesRule
+    (:from :assoc-9411-nzl-businessnz/IndustryAssociation)
+    (:to :assoc-9411-nzl-businessnz/RegulatoryRule)
+    (:foreign-key :assoc-9411-nzl-businessnz/entityId))
+
+  (relation :assoc-9411-nzl-businessnz/associationMaintainsMembership
+    (:from :assoc-9411-nzl-businessnz/IndustryAssociation)
+    (:to :assoc-9411-nzl-businessnz/MembershipRecord)
+    (:foreign-key :assoc-9411-nzl-businessnz/entityId))
+
+  (relation :assoc-9411-nzl-businessnz/associationOperatesGovernance
+    (:from :assoc-9411-nzl-businessnz/IndustryAssociation)
+    (:to :assoc-9411-nzl-businessnz/GovernanceBody)
+    (:foreign-key :assoc-9411-nzl-businessnz/entityId))
+
+  (relation :assoc-9411-nzl-businessnz/ruleDerivesObligation
+    (:from :assoc-9411-nzl-businessnz/RegulatoryRule)
+    (:to :assoc-9411-nzl-businessnz/ComplianceObligation)
+    (:foreign-key :assoc-9411-nzl-businessnz/entityId))
+
+  (relation :assoc-9411-nzl-businessnz/catalogAssessesAssociation
+    (:from :assoc-9411-nzl-businessnz/CatalogCoverageEntry)
+    (:to :assoc-9411-nzl-businessnz/IndustryAssociation)
+    (:foreign-key :assoc-9411-nzl-businessnz/entityId))
+
+  (action :assoc-9411-nzl-businessnz/verify-association-facts
+    (:target :assoc-9411-nzl-businessnz/IndustryAssociation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-validate the institutional facts of an association record against the authoritative source, updating the lastVerifiedAt timestamp."))
+
+  (action :assoc-9411-nzl-businessnz/classify-regulatory-rule
+    (:target :assoc-9411-nzl-businessnz/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign or update the ruleCategory classification for a regulatory rule based on its content and scope."))
+
+  (action :assoc-9411-nzl-businessnz/update-membership-status
+    (:target :assoc-9411-nzl-businessnz/MembershipRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a change in membership status (active, lapsed, resigned) for a membership record."))
+
+  (action :assoc-9411-nzl-businessnz/record-governance-meeting
+    (:target :assoc-9411-nzl-businessnz/GovernanceBody)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new governance body meeting occurrence, updating the lastConvenedAt timestamp."))
+
+  (action :assoc-9411-nzl-businessnz/assess-catalog-coverage
+    (:target :assoc-9411-nzl-businessnz/CatalogCoverageEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform or re-perform a coverage assessment for an association, determining whether spec-basis exists in the catalog."))
+
+)
