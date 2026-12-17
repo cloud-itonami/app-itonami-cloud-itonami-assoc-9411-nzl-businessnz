@@ -1,6 +1,6 @@
-export { CatalogCoverageEntry } from './objects/CatalogCoverageEntry.js';
-export { ComplianceObligation } from './objects/ComplianceObligation.js';
-export { GovernanceBody } from './objects/GovernanceBody.js';
-export { IndustryAssociation } from './objects/IndustryAssociation.js';
-export { MembershipRecord } from './objects/MembershipRecord.js';
-export { RegulatoryRule } from './objects/RegulatoryRule.js';
+export { Assoc9411NzlBusinessnzConceptNode } from './objects/Assoc9411NzlBusinessnzConceptNode.js';
+export { Assoc9411NzlBusinessnzCrosswalkEdge } from './objects/Assoc9411NzlBusinessnzCrosswalkEdge.js';
+export { Assoc9411NzlBusinessnzReceipt } from './objects/Assoc9411NzlBusinessnzReceipt.js';
+export { Assoc9411NzlBusinessnzSchemeEntry } from './objects/Assoc9411NzlBusinessnzSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,22 +1,16 @@
-export {
-  assessCatalogCoverage,
-  classifyRegulatoryRule,
-  recordGovernanceMeeting,
-  updateMembershipStatus,
-  verifyAssociationFacts,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CatalogCoverageEntry,
-  ComplianceObligation,
-  GovernanceBody,
-  IndustryAssociation,
-  MembershipRecord,
-  RegulatoryRule,
+  Assoc9411NzlBusinessnzConceptNode,
+  Assoc9411NzlBusinessnzCrosswalkEdge,
+  Assoc9411NzlBusinessnzReceipt,
+  Assoc9411NzlBusinessnzSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
